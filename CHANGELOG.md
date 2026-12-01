@@ -3,6 +3,32 @@
 All notable changes to the MrScraper Claude plugin are documented here. The
 project follows [Semantic Versioning](https://semver.org/).
 
+## 0.6.0 - 2026-12-01
+
+- Updated the skills for MrScraper MCP server 0.7.0, which follows the
+  MrScraper Standard Service Reference v1.3: its tool and input descriptions,
+  each tool's inputs in its order, and `getScreenshot` responses that carry
+  the page HTML too.
+- An input with a default is always sent. The `mrscraper-fetch` and
+  `mrscraper-serp` input tables show each default instead of "Not sent":
+  `timeout` 300, `warmStart` and `blockResources` false, `maxAge` 0,
+  `screenshot` false on `scrapeHtml` and `scrapeJson`, `html` true and
+  `prompt` "Extract all data as complete as possible." on `scrapeJson`, and
+  `numResults` 10.
+- New inputs: `tokenCap` on `scrapeHtml`, `scrapeMarkdown`, `getScreenshot`,
+  and `scrapeJson` caps the tokens a scrape and its retries can use; `cookies`
+  on `scrapeHtml`, `scrapeMarkdown`, and `getScreenshot` sends the user's own
+  cookies for a page behind a login session. The fetch skill sends cookies
+  only when the user supplies them for a site they may access, and never
+  signs in or asks for a password.
+- `scrapeHtml`'s `screenshot` is a boolean: `true` loads the page in a browser
+  and returns an object with `html` and `screenshot`. Setting
+  `waitForSelector` also loads the page in a browser. `getScreenshot` still
+  takes `full`, `top`, or a viewport size.
+- The README shows the v1.3 tool descriptions.
+- Skills are identical to the MrScraper Cursor 0.7.0, Grok 0.6.0, Antigravity
+  0.6.0, and OpenCode 0.7.0 plugins.
+
 ## 0.5.0 - 2026-11-24
 
 - Updated the skills for MrScraper MCP server 0.6.0, whose tools take exactly
