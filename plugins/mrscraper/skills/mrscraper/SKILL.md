@@ -189,9 +189,10 @@ account usage, not the progress of a request.
 - 403 insufficient_scope: reauthorize so the client requests scrape:read for
   scraping and search, or account:read for status.
 - Input-contract error: inspect the tool schema and omit inputs that do not
-  apply. mrscraper-fetch lists the inputs of each page tool, and webSearch
-  takes query, country, and numResults. If the client's schemas show other
-  inputs, start a new session or reconnect so it loads the current tools.
+  apply. mrscraper-fetch lists the inputs to use for each page tool, and
+  webSearch takes query, country, and numResults. If the client's schemas
+  lack one of those inputs, start a new session or reconnect so it loads the
+  current tools.
 - Page incomplete or missing dynamic content: load mrscraper-fetch and revise
   page-loading inputs deliberately.
 - Search results weak: load mrscraper-serp and refine the query, country, or

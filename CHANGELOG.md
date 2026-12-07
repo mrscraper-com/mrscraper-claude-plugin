@@ -3,6 +3,25 @@
 All notable changes to the MrScraper Claude plugin are documented here. The
 project follows [Semantic Versioning](https://semver.org/).
 
+## 0.6.1 - 2026-12-07
+
+- Anthropic's directory refused 0.6.0 under its directory policy: the
+  `cookies` input could send a user's login cookies for another site to
+  MrScraper, and the fetch skill suggested session warm-up and retries when a
+  site blocks a request. The `mrscraper-fetch` skill no longer describes
+  `cookies` or `warmStart` and tells Claude to leave both unset, although the
+  server's tool schemas still list them.
+- When a page requires signing in or the site refuses the request, the fetch
+  skill tells Claude to report it and stop instead of retrying, as the ChatGPT
+  plugin's skill does. Left out, `browserRendering` lets MrScraper decide
+  whether the page needs a browser.
+- The `mrscraper` skill asks for a reconnect only when a tool schema lacks an
+  input that `mrscraper-fetch` lists, not when it has extra ones.
+- Moved the listing icon to `.claude-plugin/icon.png`, where the directory
+  looks for it, and removed the unused ChatGPT composer icon.
+- The skills now differ from the MrScraper Cursor, Grok, Antigravity, and
+  OpenCode plugins, which keep `cookies` and `warmStart`.
+
 ## 0.6.0 - 2026-12-01
 
 - Updated the skills for MrScraper MCP server 0.7.0, which follows the

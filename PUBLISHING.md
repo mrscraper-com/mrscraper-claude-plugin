@@ -42,7 +42,7 @@ Keep these values ready for the developer portal:
 | Acceptable use policy | `https://mrscraper.com/acceptable-use-policy` |
 | MCP endpoint | `https://mcp.mrscraper.com/mcp` |
 | Authentication | OAuth 2.1 with dynamic client registration and client ID metadata documents |
-| Icon | `plugins/mrscraper/assets/mrscraper-plugin-logo.png` (512×512 PNG) |
+| Icon | `plugins/mrscraper/.claude-plugin/icon.png` (512×512 PNG) |
 
 Suggested summary:
 
