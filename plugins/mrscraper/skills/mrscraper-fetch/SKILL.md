@@ -9,9 +9,8 @@ description: |
 Use the MrScraper MCP tool that matches the requested representation whenever
 the user already has a public URL. Keep using the retrieved content for
 summarization, comparison, transformation, and structured output. Use
-[mrscraper](../mrscraper/SKILL.md) for connection and authentication checks,
-account status, or broader routing, and
-[mrscraper-serp](../mrscraper-serp/SKILL.md) when discovery must happen first.
+mrscraper for connection and authentication checks, account status, or broader
+routing, and mrscraper-serp when discovery must happen first.
 
 Use these tools only for publicly accessible pages the user is allowed to read,
 and follow the site's terms. These tools do not sign in to websites. When a
@@ -45,8 +44,8 @@ and apply the same extractor to every saved response.
 | scrapeHtml | Retrieve the raw HTML of a page. Browser rendering is optional. | HTML text; with screenshot true, an object with html and screenshot. |
 | scrapeMarkdown | Retrieve a page as clean Markdown. Browser rendering is optional. | Markdown text. |
 | getScreenshot | Capture a base64 PNG screenshot of the full page, the first viewport, or a custom viewport. Browser rendering is always enabled. | An object with screenshot and the page html. |
-| scrapeBrand | Extract a website's colors, typography, logos, and social links as JSON. | The brand in data.data.brand. |
-| scrapeJson | Extract structured JSON from a page using a natural-language prompt. | The extracted data in data.data, the page HTML in data.html unless html is false, and data.screenshot when screenshot is true. |
+| scrapeBrand | Extract a website's colors, typography, logos, and social links as JSON. | The brand job in data["data"], with the brand in its brand field. |
+| scrapeJson | Extract structured JSON from a page using a natural-language prompt. | The extracted data in data["data"], the page HTML in data.html unless html is false, and data.screenshot when screenshot is true. |
 
 The client may namespace the tool names; select the tool from the MrScraper MCP
 provider. Start with the URL alone and add only the inputs the outcome needs.
@@ -54,21 +53,21 @@ provider. Start with the URL alone and add only the inputs the outcome needs.
 scrapeMarkdown for readable text:
 
     {
-      "url": "https://example.com"
+      "url": "<page URL>"
     }
 
 scrapeHtml waiting for an element; waitForSelector also loads the page in a
 browser:
 
     {
-      "url": "https://example.com",
+      "url": "<page URL>",
       "waitForSelector": "#results"
     }
 
 scrapeHtml with a screenshot as well, which also loads the page in a browser:
 
     {
-      "url": "https://example.com",
+      "url": "<page URL>",
       "screenshot": true
     }
 
@@ -76,7 +75,7 @@ getScreenshot of a 1280 by 800 pixel viewport; left out, screenshot is full
 and captures the entire scroll height:
 
     {
-      "url": "https://example.com",
+      "url": "<page URL>",
       "screenshot": "1280x800"
     }
 
@@ -88,7 +87,7 @@ scrapeJson with a prompt that describes the data shape you want back, here
 with a JSON schema:
 
     {
-      "url": "https://example.com",
+      "url": "<page URL>",
       "prompt": "Extract the first 2 items with title and price. Json Schema: {\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"title\":{\"type\":\"string\"},\"price\":{\"type\":\"string\"}},\"required\":[\"title\",\"price\"]}}"
     }
 
@@ -101,7 +100,7 @@ automatically.
 scrapeBrand takes only the URL:
 
     {
-      "url": "https://mrscraper.com"
+      "url": "<page URL>"
     }
 
 scrapeBrand waits up to 120 seconds. HTTP 422 with a settled job means the page
@@ -175,7 +174,7 @@ means no retry limit; set a small number when the user wants to bound retries,
 and set tokenCap to bound the tokens a scrape and its retries can use:
 
     {
-      "url": "https://example.com",
+      "url": "<page URL>",
       "maxRetries": 3,
       "tokenCap": 20
     }
@@ -185,7 +184,7 @@ result of the same request instead of scraping the page again, here up to one
 day old:
 
     {
-      "url": "https://example.com",
+      "url": "<page URL>",
       "maxAge": 86400000
     }
 

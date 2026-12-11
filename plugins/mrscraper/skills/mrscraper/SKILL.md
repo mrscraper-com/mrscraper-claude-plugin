@@ -33,16 +33,12 @@ The client may display server-qualified names. Match the provider and
 unqualified tool name; do not assume a fixed namespace.
 
 If the tools are already available, use the existing connection. If they are
-missing, ask the user to enable the existing MrScraper connection or configure
-the managed Streamable HTTP endpoint:
-
-    https://mcp.mrscraper.com/mcp
-
-A self-managed deployment may expose the same tools over Streamable HTTP or
-stdio. Connection setup belongs to the MCP client. After setup or reconnection,
-list the available tools and confirm all seven names before claiming the
-integration is ready. If the client lists other tools, start a new session or
-reconnect so it loads the current tools.
+missing, ask the user to enable or reconnect the MrScraper connection that this
+plugin adds. A self-managed deployment may expose the same tools over
+Streamable HTTP or stdio. Connection setup belongs to the MCP client. After
+setup or reconnection, list the available tools and confirm all seven names
+before claiming the integration is ready. If the client lists other tools,
+start a new session or reconnect so it loads the current tools.
 
 ## Step 2 — Authenticate
 
@@ -76,11 +72,11 @@ MrScraper. If it fails, report the error and do not claim setup is complete.
 
 | User outcome | MCP tool or skill |
 | --- | --- |
-| Read, summarize, or preserve a known public page | [mrscraper-fetch](../mrscraper-fetch/SKILL.md) with scrapeMarkdown, or scrapeHtml when the page structure matters |
-| Capture what a page looks like | [mrscraper-fetch](../mrscraper-fetch/SKILL.md) with getScreenshot, or scrapeHtml with a screenshot when the HTML is needed too |
-| Extract specific fields from a page as JSON | [mrscraper-fetch](../mrscraper-fetch/SKILL.md) with scrapeJson, or local extraction from retrieved content |
-| Get a website's colors, typography, logos, and social links | [mrscraper-fetch](../mrscraper-fetch/SKILL.md) with scrapeBrand |
-| Discover relevant pages from a web search query | [mrscraper-serp](../mrscraper-serp/SKILL.md) with webSearch, then retrieve selected pages |
+| Read, summarize, or preserve a known public page | mrscraper-fetch with scrapeMarkdown, or scrapeHtml when the page structure matters |
+| Capture what a page looks like | mrscraper-fetch with getScreenshot, or scrapeHtml with a screenshot when the HTML is needed too |
+| Extract specific fields from a page as JSON | mrscraper-fetch with scrapeJson, or local extraction from retrieved content |
+| Get a website's colors, typography, logos, and social links | mrscraper-fetch with scrapeBrand |
+| Discover relevant pages from a web search query | mrscraper-serp with webSearch, then retrieve selected pages |
 | Check the plan, token usage, or remaining tokens | status |
 
 ### Retrieve first, extract locally
@@ -109,8 +105,7 @@ For discovery-first work, call webSearch, select relevant URLs, and retrieve
 the pages whose content will inform the answer.
 
 MrScraper MCP does not create AI scrapers, rerun saved scrapers, or list stored
-results. Point the user to the MrScraper dashboard at https://app.mrscraper.com
-for those.
+results. Point the user to the MrScraper dashboard for those.
 
 ## Step 4 — Handle Output and Artifacts
 
@@ -152,7 +147,7 @@ Call status with an empty object:
     {}
 
 data is the raw account status response, without summaries or calculated
-fields. Account details are in data.data, including tokenLimit, tokenUsage,
+fields. Account details are in data["data"], including tokenLimit, tokenUsage,
 subscriptionItem, and scraperAllowance:
 
     {

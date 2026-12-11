@@ -9,8 +9,7 @@ description: |
 Use the webSearch tool supplied by the MrScraper MCP server when a task begins
 with a search query rather than a known target URL. webSearch: Search the web
 and return ranked results with titles, URLs, descriptions, and sources. Use
-[mrscraper](../mrscraper/SKILL.md) for connection troubleshooting, account
-status, or broader routing.
+mrscraper for connection troubleshooting, account status, or broader routing.
 
 ## Step 1 — Build the Query
 
@@ -35,7 +34,7 @@ The search requests 10 results unless numResults asks for more, up to 100. Set
 numResults only when the user needs broader coverage:
 
     {
-      "query": "site:example.com documentation",
+      "query": "running shoes",
       "country": "id",
       "numResults": 20
     }
@@ -58,7 +57,7 @@ OAuth 2.1 connection and is never a tool input.
 
 The complete response envelope is available in MCP structuredContent and as
 formatted JSON text. Prefer structuredContent. Check isError, error, and
-status_code before using data. The results are a ranked list in data.data;
+status_code before using data. The results are a ranked list in data["data"];
 each result has rank, title, url, description, and source.
 
 When the user requests a search artifact, save the successful data or full
@@ -67,9 +66,9 @@ input.
 
 ## Step 4 — Continue with Relevant URLs
 
-Select only URLs relevant to the user's goal, then load
-[mrscraper-fetch](../mrscraper-fetch/SKILL.md) to retrieve and inspect each
-selected page before deriving answers, comparisons, or structured output.
+Select only URLs relevant to the user's goal, then load mrscraper-fetch to
+retrieve and inspect each selected page before deriving answers, comparisons,
+or structured output.
 
 Run independent follow-up URLs in parallel when the environment supports safe
 parallel execution. Keep the number of pages proportional to the requested
@@ -80,5 +79,4 @@ coverage. If the user only requested URL discovery, stop after the search.
 - Set country when the results come from the wrong country.
 - Rewrite noisy queries around the important entity, attribute, and location.
 - Raise numResults only after checking the first results.
-- Use [mrscraper](../mrscraper/SKILL.md) when the connection or authentication
-  fails.
+- Use mrscraper when the connection or authentication fails.

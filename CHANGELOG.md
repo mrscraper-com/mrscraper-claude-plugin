@@ -3,6 +3,19 @@
 All notable changes to the MrScraper Claude plugin are documented here. The
 project follows [Semantic Versioning](https://semver.org/).
 
+## 0.6.2 - 2026-12-11
+
+- Anthropic's directory refused 0.6.1 under a new check of the plugin's text:
+  install steps may appear in none of the plugin's files, and web addresses
+  only in its README and in the link fields of `plugin.json` and `.mcp.json`.
+  The skills name the other skills instead of linking to them, use
+  `<page URL>` in their examples, and leave out the MCP endpoint and dashboard
+  addresses. They write `data["data"]` for the response's nested data, because
+  `data.data` has the form of a web address.
+- The plugin README states what MrScraper receives instead of pointing to the
+  repository README for installation.
+- `plugin.json` drops `$schema` and the author's email address.
+
 ## 0.6.1 - 2026-12-07
 
 - Anthropic's directory refused 0.6.0 under its directory policy: the
