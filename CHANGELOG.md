@@ -3,6 +3,11 @@
 All notable changes to the MrScraper Claude plugin are documented here. The
 project follows [Semantic Versioning](https://semver.org/).
 
+## 0.7.0 - 2026-12-16
+
+- Renamed the `mrscraper-serp` skill to `mrscraper-web-search`. The
+  `mrscraper` and `mrscraper-fetch` skills refer to it by the new name.
+
 ## 0.6.2 - 2026-12-11
 
 - Anthropic's directory refused 0.6.1 under a new check of the plugin's text:
